@@ -6,28 +6,18 @@ import { Button } from './ui/Button'
 interface NavigationProps {
   stage: number
   total: number
-  /** The previous stage always exists. */
   canPrev: boolean
-  /** Only true when the next stage has already been unlocked. */
   canNext: boolean
   nextLabel?: string
   onPrev: () => void
   onNext: () => void
 }
 
-/**
- * Floating bottom navigation. Forward motion is only offered for stages
- * that are already unlocked, so the music gate and the challenge can never
- * be skipped. Hidden entirely when there is nowhere to go.
- * Appears only once the user has scrolled near the bottom of the page.
- */
 export function Navigation({
   stage,
   total,
-  canPrev,
   canNext,
   nextLabel,
-  onPrev,
   onNext,
 }: NavigationProps) {
   const [nearBottom, setNearBottom] = useState(false)
@@ -38,8 +28,6 @@ export function Navigation({
       const threshold = document.documentElement.scrollHeight - 120
       setNearBottom(scrolled >= threshold)
     }
-
-    // Also show immediately if the page is too short to scroll
     check()
     window.addEventListener('scroll', check, { passive: true })
     window.addEventListener('resize', check, { passive: true })
@@ -49,7 +37,7 @@ export function Navigation({
     }
   }, [])
 
-  if (!canPrev && !canNext) return null
+  if (!canNext && stage !== total - 1) return null
 
   return (
     <AnimatePresence>
@@ -63,8 +51,6 @@ export function Navigation({
           className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
         >
           <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-white/70 bg-ivory/85 p-1.5 shadow-lift backdrop-blur-md">
-
-
             {canNext ? (
               <Button
                 size="md"
