@@ -68,7 +68,7 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
                 key={video.id}
                 src={video.src}
                 title={video.title}
-                allow="autoplay; fullscreen; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
                 width="560"
                 height="315"
@@ -76,13 +76,13 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
               />
             </div>
           ) : (
-            /* 16:9 landscape — fixed height so the player fills the frame */
+            /* 16:9 landscape */
             <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
               <iframe
                 key={video.id}
                 src={video.src}
                 title={video.title}
-                allow="autoplay; fullscreen; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
                 width="560"
                 height="315"
