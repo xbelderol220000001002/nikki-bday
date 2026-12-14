@@ -32,8 +32,19 @@ interface SurpriseProps {
 
 export function Surprise({ audio, onPlayMusic, onVideoPlay, onContinue }: SurpriseProps) {
   const [active, setActive] = useState<TabId>('pictures')
+  const [visited, setVisited] = useState<Set<TabId>>(new Set(['pictures']))
   const reduceMotion = useReducedMotion()
   const { burst } = useConfetti()
+
+  const allVisited = (['pictures', 'letters', 'videos', 'music'] as TabId[]).every((t) =>
+    visited.has(t),
+  )
+
+  function switchTab(id: TabId) {
+    if (active !== id) playSoundEffect('slide')
+    setActive(id)
+    setVisited((prev) => new Set([...prev, id]))
+  }
 
   const handleContinue = () => {
     burst({ x: 0.5, y: 0.5, count: 110, power: 1.1 })
@@ -92,10 +103,7 @@ export function Surprise({ audio, onPlayMusic, onVideoPlay, onContinue }: Surpri
               id={`surprise-tab-${tab.id}`}
               aria-selected={selected}
               aria-controls={`surprise-panel-${tab.id}`}
-              onClick={() => {
-                if (active !== tab.id) playSoundEffect('slide')
-                setActive(tab.id)
-              }}
+              onClick={() => switchTab(tab.id)}
               className={[
                 'flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 sm:text-xs',
                 selected
@@ -140,15 +148,41 @@ export function Surprise({ audio, onPlayMusic, onVideoPlay, onContinue }: Surpri
 
       {/* On to the finale */}
       <div className="desktop-fit-footer mt-2 flex flex-col items-center gap-2.5 border-t border-white/70 pt-7 text-center">
-        <p className="flex items-center justify-center gap-1.5 text-xs text-plum-soft">
-          <Sparkles size={13} className="shrink-0 text-rose" />
-          {birthday.surprise.continueHint}
-        </p>
-        <Button size="lg" onClick={handleContinue} className="gap-2 text-sm sm:text-base">
-          <Heart size={18} fill="currentColor" strokeWidth={0} />
-          {birthday.surprise.continueButton}
-          <ArrowRight size={18} />
-        </Button>
+        {allVisited ? (
+          <>
+            <p className="flex items-center justify-center gap-1.5 text-xs text-plum-soft">
+              <Sparkles size={13} className="shrink-0 text-rose" />
+              {birthday.surprise.continueHint}
+            </p>
+            <Button size="lg" onClick={handleContinue} className="gap-2 text-sm sm:text-base">
+              <Heart size={18} fill="currentColor" strokeWidth={0} />
+              {birthday.surprise.continueButton}
+              <ArrowRight size={18} />
+            </Button>
+          </>
+        ) : (
+          <div className="flex flex-col items-center gap-2">
+            <p className="flex items-center justify-center gap-1.5 text-xs text-plum-soft">
+              <Sparkles size={13} className="shrink-0 text-rose" />
+              Visit all tabs first — Pictures, Letters, Videos &amp; Music 🎀
+            </p>
+            <div className="flex gap-2">
+              {(['pictures', 'letters', 'videos', 'music'] as TabId[]).map((t) => (
+                <span
+                  key={t}
+                  className={[
+                    'rounded-full px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wide transition',
+                    visited.has(t)
+                      ? 'bg-rose/20 text-rose-deep'
+                      : 'bg-white/50 text-plum-soft/50',
+                  ].join(' ')}
+                >
+                  {visited.has(t) ? '✓ ' : ''}{t}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )

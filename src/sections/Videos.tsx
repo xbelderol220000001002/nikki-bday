@@ -19,8 +19,8 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
   }, [onClose])
 
   // Shorts: portrait 9:16 — regular: landscape 16:9
-  const paddingBottom = video.isShort ? '177.78%' : '56.25%'
-  const maxWidth = video.isShort ? 'max-w-[260px]' : 'max-w-lg'
+  const isShort = video.isShort
+  const maxWidth = isShort ? 'max-w-[280px]' : 'max-w-[560px]'
 
   return (
     <motion.div
@@ -59,18 +59,37 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
           <X size={16} />
         </button>
 
-        {/* iframe — always /embed/, portrait or landscape based on isShort */}
+        {/* iframe — portrait for Shorts, landscape for regular */}
         <div className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift">
-          <div className="relative w-full" style={{ paddingBottom }}>
-            <iframe
-              key={video.id}
-              src={video.src}
-              title={video.title}
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-              className="absolute inset-0 size-full"
-            />
-          </div>
+          {isShort ? (
+            /* 9:16 portrait */
+            <div className="relative w-full" style={{ paddingBottom: '177.78%' }}>
+              <iframe
+                key={video.id}
+                src={video.src}
+                title={video.title}
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                width="560"
+                height="315"
+                className="absolute inset-0 size-full border-0"
+              />
+            </div>
+          ) : (
+            /* 16:9 landscape — fixed height so the player fills the frame */
+            <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+              <iframe
+                key={video.id}
+                src={video.src}
+                title={video.title}
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                width="560"
+                height="315"
+                className="absolute inset-0 size-full border-0"
+              />
+            </div>
+          )}
         </div>
 
         <p className="mt-3 text-center font-display text-sm text-white/80 drop-shadow">
