@@ -1107,7 +1107,7 @@ export function Challenge({ onComplete, onBack }: ChallengeProps) {
   )
 }
 
-function RoundHeading({ emoji, question }: { emoji?: string; question: string }) {
+function RoundHeading({ question }: { emoji?: string; question: string }) {
   return (
     <div className="flex items-start gap-3">
       <h3 className="pt-1 font-display text-lg leading-snug text-plum sm:text-2xl">
