@@ -363,46 +363,37 @@ export function Finale({ onRestart }: FinaleProps) {
                     initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ type: 'spring', stiffness: 170, damping: 20 }}
-                    className="desktop-fit-card mt-2 flex w-full max-w-lg flex-col items-center gap-6"
+                    className="desktop-fit-card relative mt-2 w-full max-w-lg overflow-hidden rounded-[1.75rem] border border-white/80 bg-ivory/95 p-6 text-center shadow-lift sm:p-8"
                   >
-                    {/* Gift Card Image */}
-                    <div className="relative w-full overflow-hidden rounded-3xl shadow-lift">
-                      <img
-                        src="https://i.imgur.com/0wlVJqS.png"
-                        alt="A birthday note card with 'The real gift is you' message"
-                        className="h-auto w-full"
-                      />
-                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-blush via-rose to-peach"
+                    />
+                    <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-blush/60 text-rose-deep">
+                      <Heart size={22} fill="currentColor" strokeWidth={0} />
+                    </span>
+                    <h3 className="font-display text-2xl text-plum sm:text-3xl">
+                      {birthday.finale.giftTitle}
+                    </h3>
+                    <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-plum-soft">
+                      {birthday.finale.giftMessage}
+                    </p>
+                    <p className="mt-4 text-[0.7rem] uppercase tracking-[0.2em] text-plum-soft/80">
+                      {birthday.finale.giftSignature}
+                    </p>
+                    <p className="font-hand text-3xl text-rose-deep">
+                      {birthday.letter.signOff}
+                    </p>
 
-                    {/* Close button to go back */}
                     <Button
                       variant="soft"
                       size="md"
-                      onClick={() => setGiftOpen(false)}
-                      className="gap-2 text-xs"
+                      onClick={onRestart}
+                      className="mt-5 gap-2 text-xs"
                     >
-                      ← Back to envelope
+                      <RotateCcw size={14} />
+                      {birthday.finale.replayButton}
                     </Button>
-
-                    {/* Envelope with Play it all again button */}
-                    <div className="relative w-full overflow-hidden rounded-3xl shadow-lift">
-                      <img
-                        src="https://i.imgur.com/5uH2i4G.png"
-                        alt="Pink envelope sealed with a love"
-                        className="h-auto w-full"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <Button
-                          variant="soft"
-                          size="lg"
-                          onClick={onRestart}
-                          className="gap-2 bg-white/95 shadow-xl backdrop-blur-sm hover:bg-white"
-                        >
-                          <RotateCcw size={16} />
-                          {birthday.finale.replayButton}
-                        </Button>
-                      </div>
-                    </div>
                   </motion.div>
                 )}
               </motion.div>
