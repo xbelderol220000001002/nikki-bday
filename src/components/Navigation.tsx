@@ -17,7 +17,7 @@ export function Navigation({
   stage,
   total,
   canNext,
-  nextLabel,
+  nextLabel: _nextLabel,
   onNext,
 }: NavigationProps) {
   const [nearBottom, setNearBottom] = useState(false)
@@ -55,12 +55,10 @@ export function Navigation({
               <Button
                 size="md"
                 onClick={onNext}
-                aria-label={nextLabel ? `Next: ${nextLabel}` : 'Next section'}
+                aria-label="Next section"
                 className="rounded-full"
               >
-                <span className="max-w-44 truncate sm:max-w-none">
-                  {nextLabel ?? 'Continue'}
-                </span>
+                Continue
                 <ChevronRight size={18} />
               </Button>
             ) : stage === total - 1 ? (

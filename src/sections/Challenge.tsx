@@ -1,7 +1,9 @@
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   ChevronLeft,
+  ChevronUp,
   GripVertical,
   Heart,
   Image as ImageIcon,
@@ -220,6 +222,23 @@ export function Challenge({ onComplete, onBack }: ChallengeProps) {
       ...current,
       [currentQuestion.id]: (current[currentQuestion.id] ?? 0) + 1,
     }))
+  }
+
+  const moveHobby = (id: string, direction: -1 | 1) => {
+    playSoundEffect('reorder')
+    setRanking((current) => {
+      const sourceIndex = current.indexOf(id)
+      const targetIndex = sourceIndex + direction
+      if (sourceIndex < 0 || targetIndex < 0 || targetIndex >= current.length)
+        return current
+      const reordered = [...current]
+      ;[reordered[sourceIndex], reordered[targetIndex]] = [
+        reordered[targetIndex],
+        reordered[sourceIndex],
+      ]
+      return reordered
+    })
+    setRankingFeedback(null)
   }
 
   const reorderHobby = (id: string, targetId: string) => {
@@ -647,6 +666,29 @@ export function Challenge({ onComplete, onBack }: ChallengeProps) {
                       role="listitem"
                       className="desktop-fit-row flex min-h-14 items-center gap-2 rounded-2xl border border-blush/80 bg-white/90 px-2.5 py-2 sm:gap-3 sm:px-4"
                     >
+                      {/* Up/Down arrows — left side */}
+                      <div className="flex flex-col gap-0.5">
+                        <button
+                          type="button"
+                          data-rank-control
+                          aria-label={`Move ${hobby.label} up`}
+                          disabled={index === 0 || rankingAccepted}
+                          onClick={() => moveHobby(id, -1)}
+                          className="grid size-7 place-items-center rounded-full text-rose-deep hover:bg-blush disabled:opacity-30"
+                        >
+                          <ChevronUp size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          data-rank-control
+                          aria-label={`Move ${hobby.label} down`}
+                          disabled={index === ranking.length - 1 || rankingAccepted}
+                          onClick={() => moveHobby(id, 1)}
+                          className="grid size-7 place-items-center rounded-full text-rose-deep hover:bg-blush disabled:opacity-30"
+                        >
+                          <ChevronDown size={15} />
+                        </button>
+                      </div>
                       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blush/70 text-sm font-bold text-rose-deep">
                         {index + 1}
                       </span>
