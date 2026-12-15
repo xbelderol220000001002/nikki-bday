@@ -1110,11 +1110,6 @@ export function Challenge({ onComplete, onBack }: ChallengeProps) {
 function RoundHeading({ emoji, question }: { emoji?: string; question: string }) {
   return (
     <div className="flex items-start gap-3">
-      {emoji ? (
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-blush/70 text-xl">
-          {emoji}
-        </span>
-      ) : null}
       <h3 className="pt-1 font-display text-lg leading-snug text-plum sm:text-2xl">
         {question}
       </h3>
