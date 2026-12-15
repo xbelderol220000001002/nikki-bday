@@ -34,10 +34,11 @@ function App() {
   const [stage, setStage] = useState(0)
   const [welcomeOpen, setWelcomeOpen] = useState(true)
   const [headerCompact, setHeaderCompact] = useState(false)
+  const [selectedSongSrc, setSelectedSongSrc] = useState<string>(birthday.music.src)
   /** Furthest stage reached. Forward navigation is capped here. */
   const [maxUnlocked, setMaxUnlocked] = useState(0)
   const [direction, setDirection] = useState(1)
-  const audio = useAudio({ src: birthday.music.src })
+  const audio = useAudio({ src: selectedSongSrc })
   const introAudio = useAudio({ src: birthday.intro.musicSrc, volume: 0.2 })
   const originalSongAudio = useAudio({ src: originalSong.src, volume: 0.8, loop: false })
   const {
@@ -178,6 +179,10 @@ function App() {
             audio={audio}
             onOpen={() => unlock(2)}
             onStartMusic={stopOtherMusic}
+            onSongChange={(src) => {
+              pauseMainAudio()
+              setSelectedSongSrc(src)
+            }}
           />
         )
       case 2:
