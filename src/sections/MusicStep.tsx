@@ -29,7 +29,7 @@ const SONGS = [
   {
     id: 'background',
     title: 'Through the Years',
-    artist: 'Our Song',
+    artist: 'Our theme song ⭐ (recommended)',
     src: '/music/background-music.mp3',
   },
   {

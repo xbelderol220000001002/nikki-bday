@@ -177,6 +177,21 @@ export function useAudio({
     if (audioRef.current) audioRef.current.volume = clampedVolume
   }, [])
 
+  // Swap src when it changes (e.g. user picks a different song)
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (audio.src === new URL(src, window.location.href).href) return
+    audio.pause()
+    audio.src = src
+    audio.load()
+    setStatus('idle')
+    setStarted(false)
+    setError(null)
+    setCurrentTime(0)
+    setDuration(0)
+  }, [src])
+
   // Pause when the tab/app goes to background — mobile only
   // On desktop, switching tabs should not interrupt playback
   useEffect(() => {
