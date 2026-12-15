@@ -128,12 +128,9 @@ function MemoryCard({
                 {memory.date}
               </span>
             ) : null}
-            {/* Flip hint icon — bottom-right of polaroid border */}
-            <span className="absolute bottom-2 right-2 flex size-6 items-center justify-center rounded-full bg-plum-soft/10 text-plum-soft/50" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M10.5 4.5C9.5 2.8 7.6 1.8 5.5 2.1C3.2 2.4 1.5 4.3 1.5 6.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-                <path d="M8.5 4.5L10.5 4.5L10.5 2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+            {/* Tap hint — bottom-right of polaroid border */}
+            <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-rose/10 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-rose-deep/70 border border-rose/20 animate-pulse" aria-hidden="true">
+              tap me!
             </span>
           </span>
         </button>
