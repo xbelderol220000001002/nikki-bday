@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { videos, type VideoItem } from '../data/videos'
 
 const VIDEOS_PER_PAGE = 8
@@ -8,6 +9,7 @@ const VIDEOS_PER_PAGE = 8
 /* ─── Video Modal ─────────────────────────────────────────────────── */
 function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     // Lock body scroll
@@ -29,9 +31,10 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
   const isShort = video.isShort
   const maxWidth = isShort ? 'max-w-[280px]' : 'max-w-[560px]'
 
-  return (
+  return createPortal(
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4"
+      style={{ height: '100dvh' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -44,16 +47,12 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
         aria-hidden="true"
       />
 
-      {/* Panel */}
-      <motion.div
+      {/* Panel - no transforms on this container to avoid iOS Safari video issues */}
+      <div
         role="dialog"
         aria-modal="true"
         aria-label={video.title}
         className={`relative z-10 w-full ${maxWidth}`}
-        initial={{ scale: 0.93, opacity: 0, y: 20 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.93, opacity: 0, y: 20 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 26 }}
       >
         {/* Close button */}
         <button
@@ -66,10 +65,13 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
           <X size={16} />
         </button>
 
-        {/* iframe — portrait for Shorts, landscape for regular */}
-        <div
+        {/* iframe container - isolated with its own compositing layer */}
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.2 }}
           className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift"
-          style={{ transform: 'translateZ(0)', willChange: 'transform' }}
+          style={{ isolation: 'isolate' }}
         >
           {isShort ? (
             /* 9:16 portrait */
@@ -83,7 +85,6 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
                 loading="eager"
                 width="560"
                 height="315"
-                style={{ transform: 'translateZ(0)' }}
                 className="absolute inset-0 size-full border-0"
               />
             </div>
@@ -99,18 +100,18 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
                 loading="eager"
                 width="560"
                 height="315"
-                style={{ transform: 'translateZ(0)' }}
                 className="absolute inset-0 size-full border-0"
               />
             </div>
           )}
-        </div>
+        </motion.div>
 
         <p className="mt-3 text-center font-display text-sm text-white/80 drop-shadow">
           {video.title}
         </p>
-      </motion.div>
-    </motion.div>
+      </div>
+    </motion.div>,
+    document.body,
   )
 }
 
@@ -167,16 +168,28 @@ function VideoCard({
 export function Videos({ onVideoPlay }: { onVideoPlay: () => void }) {
   const [page, setPage] = useState(0)
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null)
+  const sectionRef = useRef<HTMLDivElement>(null)
   const pageCount = Math.ceil(videos.length / VIDEOS_PER_PAGE)
   const visibleVideos = videos.slice(page * VIDEOS_PER_PAGE, (page + 1) * VIDEOS_PER_PAGE)
+
+  // Scroll to top of video section when page changes
+  useEffect(() => {
+    if (sectionRef.current) {
+      sectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [page])
 
   function handleOpen(video: VideoItem) {
     setActiveVideo(video)
     onVideoPlay()
   }
 
+  function handlePageChange(newPage: number) {
+    setPage(newPage)
+  }
+
   return (
-    <div className="flex flex-col gap-6">
+    <div ref={sectionRef} className="flex flex-col gap-6">
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-8">
         {visibleVideos.map((video, index) => (
           <VideoCard
@@ -192,7 +205,7 @@ export function Videos({ onVideoPlay }: { onVideoPlay: () => void }) {
         <nav aria-label="Video pages" className="flex items-center justify-center gap-1.5">
           <button
             type="button"
-            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            onClick={() => handlePageChange(Math.max(0, page - 1))}
             disabled={page === 0}
             aria-label="Previous page"
             className="grid size-9 place-items-center rounded-full text-rose-deep transition hover:bg-blush disabled:cursor-not-allowed disabled:opacity-30"
@@ -203,7 +216,7 @@ export function Videos({ onVideoPlay }: { onVideoPlay: () => void }) {
             <button
               key={i}
               type="button"
-              onClick={() => setPage(i)}
+              onClick={() => handlePageChange(i)}
               aria-current={page === i ? 'page' : undefined}
               className={[
                 'grid size-9 place-items-center rounded-full text-sm font-semibold transition',
@@ -217,7 +230,7 @@ export function Videos({ onVideoPlay }: { onVideoPlay: () => void }) {
           ))}
           <button
             type="button"
-            onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+            onClick={() => handlePageChange(Math.min(pageCount - 1, page + 1))}
             disabled={page === pageCount - 1}
             aria-label="Next page"
             className="inline-flex min-h-9 items-center gap-1 rounded-full px-3 text-sm font-semibold text-rose-deep transition hover:bg-blush disabled:cursor-not-allowed disabled:opacity-30"
