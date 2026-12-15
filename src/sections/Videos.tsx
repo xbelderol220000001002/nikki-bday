@@ -32,47 +32,47 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
   const maxWidth = isShort ? 'max-w-[280px]' : 'max-w-[560px]'
 
   return createPortal(
-    <motion.div
-      className="fixed inset-0 z-[200] flex items-center justify-center p-4"
-      style={{ height: '100dvh' }}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-    >
-      {/* Backdrop */}
+    <div className="fixed inset-0 z-[9999]" style={{ height: '100dvh' }}>
       <motion.div
-        className="absolute inset-0 bg-plum/60"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Panel - no transforms on this container to avoid iOS Safari video issues */}
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={video.title}
-        className={`relative z-10 w-full ${maxWidth}`}
+        className="absolute inset-0 flex items-center justify-center p-4"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
       >
-        {/* Close button */}
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label="Close video"
-          className="absolute -right-3 -top-3 z-20 flex size-9 items-center justify-center rounded-full bg-white text-plum shadow-lift transition hover:bg-blush hover:text-rose-deep"
-        >
-          <X size={16} />
-        </button>
-
-        {/* iframe container - isolated with its own compositing layer */}
+        {/* Backdrop */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.2 }}
-          className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift"
-          style={{ isolation: 'isolate' }}
+          className="absolute inset-0 bg-plum/60"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+
+        {/* Panel - no transforms on this container to avoid iOS Safari video issues */}
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={video.title}
+          className={`relative z-10 w-full ${maxWidth}`}
         >
+          {/* Close button */}
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close video"
+            className="absolute -right-3 -top-3 z-20 flex size-9 items-center justify-center rounded-full bg-white text-plum shadow-lift transition hover:bg-blush hover:text-rose-deep"
+          >
+            <X size={16} />
+          </button>
+
+          {/* iframe container - isolated with its own compositing layer */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift"
+            style={{ isolation: 'isolate' }}
+          >
           {isShort ? (
             /* 9:16 portrait */
             <div className="relative w-full" style={{ paddingBottom: '177.78%' }}>
@@ -110,7 +110,8 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
           {video.title}
         </p>
       </div>
-    </motion.div>,
+    </motion.div>
+    </div>,
     document.body,
   )
 }
