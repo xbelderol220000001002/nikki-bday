@@ -177,9 +177,12 @@ export function useAudio({
     if (audioRef.current) audioRef.current.volume = clampedVolume
   }, [])
 
-  // Pause when the tab/app goes to background (lock screen, home screen, tab switch)
+  // Pause when the tab/app goes to background — mobile only
+  // On desktop, switching tabs should not interrupt playback
   useEffect(() => {
     function handleVisibilityChange() {
+      const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+      if (!isMobile) return
       if (document.hidden && audioRef.current && !audioRef.current.paused) {
         audioRef.current.pause()
         setStatus('paused')
