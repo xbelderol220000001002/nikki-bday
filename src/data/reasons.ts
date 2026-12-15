@@ -49,4 +49,25 @@ export const reasons: Reason[] = [
     message:
       'hi ate Nik, happiest birthday! 20 years of having you as my sister has been the greatest gift. all I pray for is your good health, pure happiness, and for all your dreams to finally come true. you never have to walk through life alone, I\'ll always be here to cheer you on and support you. love you endlessly, Te!',
   },
+  {
+    id: 'friend-6',
+    title: 'A message for you',
+    emoji: '💌',
+    message:
+      'Nicole, happy happy birthday to you! 🥳 Once again, congratulations, pharmacist na jud ka! So proud of you! And after almost 4 years of friendship, grateful kaayo ko kay bisan di na ta classmates, gitagad gihapon ko nimo. WOW, OA! HAHAHAHA! Bitaw, thank you kaayo for being such a good friend, Nics. I hope life continues to bring you happiness, success, and countless blessings. May you have more birthdays to celebrate, good health, and more achievements to come. Enjoy your special day Nicole! Happy birthday again, Nicoleee! 🎉🥳🎂',
+  },
+  {
+    id: 'friend-7',
+    title: 'A message for you',
+    emoji: '💌',
+    message:
+      'Happy Birthday, Nikki! Thanks for being that one friend na si\'g pangagda mag pray sa gawas sa AVR everytime mag quiz na ta sa PURPLE, HAHAHA. Mu-rang rang rakos gawas sainyo balay soon\n\nEnjoy your special day, Nics! May God bless you and your family!\n\n– Loy',
+  },
+  {
+    id: 'friend-8',
+    title: 'A message for you',
+    emoji: '💌',
+    message:
+      'HAPPEH BDAY NIKKII!! I hope you have a great birthdaayy! You don\'t know how much it meant to me ug sa kambal ang kaclose nato runn. I hope that you still continue to have that kind heart. HAPPEH BDAAYY -jp',
+  },
 ]
