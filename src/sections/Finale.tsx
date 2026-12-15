@@ -374,6 +374,16 @@ export function Finale({ onRestart }: FinaleProps) {
                       />
                     </div>
 
+                    {/* Close button to go back */}
+                    <Button
+                      variant="soft"
+                      size="md"
+                      onClick={() => setGiftOpen(false)}
+                      className="gap-2 text-xs"
+                    >
+                      ← Back to envelope
+                    </Button>
+
                     {/* Envelope with Play it all again button */}
                     <div className="relative w-full overflow-hidden rounded-3xl shadow-lift">
                       <img
