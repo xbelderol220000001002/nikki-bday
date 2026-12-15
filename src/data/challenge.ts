@@ -18,7 +18,7 @@ export const challengeSettings = {
 export const correctHobbyRanking: readonly string[] | null = null
 
 /** Supplied picture used by the final jigsaw puzzle. */
-export const puzzleImagePath = '/images/memories/PICTURES/17.jpg'
+export const puzzleImagePath = '/images/memories/PICTURES/20.jpg'
 
 /** Supplied cake illustration used beneath the birthday candles. */
 export const cakeImagePath = '/music/cake.png'
