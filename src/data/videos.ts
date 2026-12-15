@@ -43,8 +43,8 @@ export const videos: VideoItem[] = youtubeLinks.map((url, index) => {
   return {
     id: `clip-${index + 1}`,
     title: `Video ${index + 1}`,
-    // iOS Safari compatible parameters - no autoplay, with playsinline
-    src: `https://www.youtube.com/embed/${id}?playsinline=1&rel=0&modestbranding=1`,
+    // Use youtube-nocookie for better privacy and iOS compatibility
+    src: `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0`,
     thumb: `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
     isShort,
   }
