@@ -69,36 +69,50 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
         <div className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift">
           {isShort ? (
             /* 9:16 portrait */
-            <div className="relative w-full" style={{ paddingBottom: '177.78%' }}>
+            <div className="relative w-full bg-black" style={{ paddingBottom: '177.78%' }}>
               <iframe
                 key={video.id}
                 src={video.src}
                 title={video.title}
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                sandbox="allow-same-origin allow-scripts allow-presentation"
+                sandbox="allow-same-origin allow-scripts allow-presentation allow-forms"
                 allowFullScreen
                 width="315"
                 height="560"
                 frameBorder="0"
                 scrolling="no"
-                className="absolute inset-0 size-full border-0"
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                  border: 0,
+                }}
               />
             </div>
           ) : (
             /* 16:9 landscape */
-            <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+            <div className="relative w-full bg-black" style={{ paddingBottom: '56.25%' }}>
               <iframe
                 key={video.id}
                 src={video.src}
                 title={video.title}
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                sandbox="allow-same-origin allow-scripts allow-presentation"
+                sandbox="allow-same-origin allow-scripts allow-presentation allow-forms"
                 allowFullScreen
                 width="560"
                 height="315"
                 frameBorder="0"
                 scrolling="no"
-                className="absolute inset-0 size-full border-0"
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                  border: 0,
+                }}
               />
             </div>
           )}
