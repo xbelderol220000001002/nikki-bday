@@ -48,14 +48,11 @@ export function MusicPlayer({
         ].join(' ')}
       >
         {isPlaying ? (
-          <>
-            <Pause
-              size={16}
-              strokeWidth={2.2}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-            />
-            <Equalizer className="absolute bottom-1 right-1 scale-75 origin-bottom-right" />
-          </>
+          <Pause
+            size={16}
+            strokeWidth={2.2}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          />
         ) : error ? (
           <AlertCircle size={19} strokeWidth={2} />
         ) : (
