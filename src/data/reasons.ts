@@ -70,4 +70,18 @@ export const reasons: Reason[] = [
     message:
       'HAPPEH BDAY NIKKII!! I hope you have a great birthdaayy! You don\'t know how much it meant to me ug sa kambal ang kaclose nato runn. I hope that you still continue to have that kind heart. HAPPEH BDAAYY -jp',
   },
+  {
+    id: 'friend-9',
+    title: 'A message for you',
+    emoji: '💌',
+    message:
+      'HENLOOOO NEKEEEE, THE GOAT! HAPPIEST BIRTHDAY, NEKEEYAH! YOU BRING SO MUCH JOY AND LOVE TO THOSE PEOPLE AROUND YOU. STAY WHAT YOU ARE NEKE. STAY UNFILTERED NA BISKAN MGA KWELA NA MOMENTS NIMO, ISHARE JUD NIMO HAHAHAHA. THANK YOU FOR BEING SUCH A GOOD FRIEND. I WISH YOU ALL THE BEST IN LIFE ♡ ILYYYYYSM NEKEEEE! AGAIN, HAPPY 23RD MWAMWAAAA!',
+  },
+  {
+    id: 'friend-10',
+    title: 'A message for you',
+    emoji: '💌',
+    message:
+      'Happiest birthday to the kindest and sweetest soul!!! 💗😚 Hi, Nikkii!! Thank you for being one of the softest, most humble, and genuinely kindest people I know. I hope you enjoy your special day because you deserve all the happiness in the world! Thank you for everything, and may God continue to bless you with endless happiness, love, and success. Miss you so much!!! Sending you the biggest hugs! ♥️🥳',
+  },
 ]
