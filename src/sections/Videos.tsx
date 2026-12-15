@@ -28,23 +28,41 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
 
   // Shorts: portrait 9:16 — regular: landscape 16:9
   const isShort = video.isShort
-  const maxWidth = isShort ? 'max-w-[280px]' : 'max-w-[560px]'
 
   // Portal to document.body so CSS transforms on parents don't break fixed positioning
   return createPortal(
-    <motion.div
-      className="fixed inset-0 z-[200] flex items-center justify-center p-4"
-      style={{ height: '100dvh' }}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+    <div
+      className="fixed inset-0 z-[200]"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        width: '100vw',
+        height: '100dvh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '1rem',
+      }}
     >
-      {/* Backdrop */}
-      <motion.div
-        className="absolute inset-0 bg-plum/60"
+      {/* Backdrop - FULL SCREEN */}
+      <div
         onClick={onClose}
         aria-hidden="true"
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          width: '100%',
+          height: '100%',
+          backgroundColor: 'rgba(102, 58, 76, 0.85)',
+          backdropFilter: 'blur(8px)',
+          WebkitBackdropFilter: 'blur(8px)',
+        }}
       />
 
       {/* Modal panel */}
@@ -52,7 +70,12 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
         role="dialog"
         aria-modal="true"
         aria-label={video.title}
-        className={`relative z-10 w-full ${maxWidth}`}
+        style={{
+          position: 'relative',
+          zIndex: 10,
+          width: '100%',
+          maxWidth: isShort ? '280px' : '560px',
+        }}
       >
         {/* Close button */}
         <button
@@ -60,16 +83,39 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
           type="button"
           onClick={onClose}
           aria-label="Close video"
-          className="absolute -right-3 -top-3 z-20 flex size-9 items-center justify-center rounded-full bg-white text-plum shadow-lift transition hover:bg-blush hover:text-rose-deep"
+          style={{
+            position: 'absolute',
+            right: '-12px',
+            top: '-12px',
+            zIndex: 20,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '36px',
+            height: '36px',
+            borderRadius: '50%',
+            backgroundColor: 'white',
+            color: '#663a4c',
+            border: 'none',
+            cursor: 'pointer',
+            boxShadow: '0 28px 65px -30px rgba(120, 42, 72, 0.42)',
+          }}
         >
           <X size={16} />
         </button>
 
         {/* Video container */}
-        <div className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift">
+        <div
+          style={{
+            overflow: 'hidden',
+            borderRadius: '1.6rem',
+            backgroundColor: '#000',
+            boxShadow: '0 28px 65px -30px rgba(120, 42, 72, 0.42)',
+          }}
+        >
           {isShort ? (
             /* 9:16 portrait */
-            <div className="relative w-full bg-black" style={{ paddingBottom: '177.78%' }}>
+            <div style={{ position: 'relative', width: '100%', paddingBottom: '177.78%', backgroundColor: '#000' }}>
               <iframe
                 key={video.id}
                 src={video.src}
@@ -93,7 +139,7 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
             </div>
           ) : (
             /* 16:9 landscape */
-            <div className="relative w-full bg-black" style={{ paddingBottom: '56.25%' }}>
+            <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', backgroundColor: '#000' }}>
               <iframe
                 key={video.id}
                 src={video.src}
@@ -118,11 +164,20 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
           )}
         </div>
 
-        <p className="mt-3 text-center font-display text-sm text-white/80 drop-shadow">
+        <p
+          style={{
+            marginTop: '12px',
+            textAlign: 'center',
+            fontFamily: 'var(--font-display)',
+            fontSize: '0.875rem',
+            color: 'rgba(255, 255, 255, 0.8)',
+            filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))',
+          }}
+        >
           {video.title}
         </p>
       </div>
-    </motion.div>,
+    </div>,
     document.body,
   )
 }
