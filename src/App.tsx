@@ -1,5 +1,5 @@
 import { AnimatePresence } from 'motion/react'
-import { Headphones, Play } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 import { BackgroundDecor } from './components/BackgroundDecor'
@@ -268,9 +268,6 @@ function App() {
           dismissible={false}
         >
           <div className="flex flex-col items-center gap-4 py-4 text-center sm:px-4 sm:py-6">
-            <span className="flex size-16 items-center justify-center rounded-full bg-blush/70 text-rose-deep shadow-soft">
-              <Headphones size={30} strokeWidth={1.7} />
-            </span>
             <div className="flex flex-col gap-2">
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-rose-deep">
                 Before the surprise
