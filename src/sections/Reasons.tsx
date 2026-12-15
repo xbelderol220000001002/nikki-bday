@@ -1,6 +1,7 @@
 import { Heart, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { birthday } from '../data/birthday'
 import { reasons, type Reason } from '../data/reasons'
@@ -19,16 +20,24 @@ function MessageModal({ reason, onClose }: { reason: Reason; onClose: () => void
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true })
 
+    // Prevent body scroll while modal is open
+    document.body.style.overflow = 'hidden'
+
     function handleKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
+    return () => {
+      window.removeEventListener('keydown', handleKey)
+      document.body.style.overflow = ''
+    }
   }, [onClose])
 
-  return (
+  // Portal to document.body so CSS transforms on parents don't break fixed positioning
+  return createPortal(
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4"
+      style={{ height: '100dvh' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -74,7 +83,7 @@ function MessageModal({ reason, onClose }: { reason: Reason; onClose: () => void
         </div>
 
         {/* Message body */}
-        <div className="max-h-[60vh] space-y-3 overflow-y-auto text-[0.95rem] leading-relaxed text-plum/90 sm:text-[1rem]">
+        <div className="max-h-[60dvh] space-y-3 overflow-y-auto text-[0.95rem] leading-relaxed text-plum/90 sm:text-[1rem]">
           {reason.message.split('\n\n').map((para, i) => (
             <p key={i}>
               {para.split('\n').map((line, j, arr) => (
@@ -87,7 +96,8 @@ function MessageModal({ reason, onClose }: { reason: Reason; onClose: () => void
           ))}
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   )
 }
 
@@ -161,7 +171,6 @@ export function Reasons({ showHeading = true }: { showHeading?: boolean }) {
             onOpen={() => setOpenReason(reason)}
           />
         ))}
-
       </div>
 
       <AnimatePresence>
