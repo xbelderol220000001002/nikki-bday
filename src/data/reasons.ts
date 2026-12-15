@@ -84,4 +84,11 @@ export const reasons: Reason[] = [
     message:
       'Happiest birthday to the kindest and sweetest soul!!! 💗😚 Hi, Nikkii!! Thank you for being one of the softest, most humble, and genuinely kindest people I know. I hope you enjoy your special day because you deserve all the happiness in the world! Thank you for everything, and may God continue to bless you with endless happiness, love, and success. Miss you so much!!! Sending you the biggest hugs! ♥️🥳',
   },
+  {
+    id: 'friend-11',
+    title: 'A message for you',
+    emoji: '💌',
+    message:
+      'Nekeee, I will always be grateful for your existence. You were always my sunshine; you made me feel comfortable, always lit up my life when I felt like I was losing it, and became my safe space more than anyone else. You were so bubbly and grateful, but I know you have been through a lot. I know that sometimes, you are the one who needs sunshine, but I am so proud of you for standing up, for always loving your mama and sister, and for being a fighter. I really love seeing you win in life, and I really love it whenever you achieve something. I just love seeing it because I truly know that you deserve better and you deserve love.\n\nI will be here for you when you needed it. One call away for sure. I rlly rlly love youuuuu!',
+  },
 ]
