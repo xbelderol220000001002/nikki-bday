@@ -1,7 +1,6 @@
 import { AlertCircle, Music2, Pause } from 'lucide-react'
 import { birthday } from '../data/birthday'
 import type { AudioStatus } from '../hooks/useAudio'
-import { Equalizer } from './Equalizer'
 
 interface MusicPlayerProps {
   status: AudioStatus
