@@ -74,11 +74,11 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
                 key={video.id}
                 src={video.src}
                 title={video.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
-                loading="eager"
-                width="560"
-                height="315"
+                width="315"
+                height="560"
+                frameBorder="0"
                 className="absolute inset-0 size-full border-0"
               />
             </div>
@@ -89,11 +89,11 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
                 key={video.id}
                 src={video.src}
                 title={video.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
-                loading="eager"
                 width="560"
                 height="315"
+                frameBorder="0"
                 className="absolute inset-0 size-full border-0"
               />
             </div>

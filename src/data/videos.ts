@@ -43,8 +43,8 @@ export const videos: VideoItem[] = youtubeLinks.map((url, index) => {
   return {
     id: `clip-${index + 1}`,
     title: `Video ${index + 1}`,
-    // Always use /embed/ — works for both Shorts and regular videos
-    src: `https://www.youtube.com/embed/${id}?rel=0&playsinline=1&fs=1&enablejsapi=1`,
+    // iOS Safari compatible parameters - no autoplay, with playsinline
+    src: `https://www.youtube.com/embed/${id}?playsinline=1&rel=0&modestbranding=1`,
     thumb: `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
     isShort,
   }
