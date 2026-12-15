@@ -7,6 +7,8 @@ interface UseAudioOptions {
   src: string
   volume?: number
   loop?: boolean
+  /** Title shown in OS media controls (lock screen, notification). */
+  mediaTitle?: string
 }
 
 export interface AudioController {
@@ -30,14 +32,18 @@ export interface AudioController {
  * Background music controller.
  *
  * - Never autoplays: `play()` must be called from a user gesture.
- * - Uses the promise returned by `HTMLAudioElement.play()` to decide
- *   whether playback really started. There is no synthesised fallback.
+ * - Registers the Media Session API so the OS lock screen / notification
+ *   controls can pause/resume playback.
+ * - Pauses automatically when the page is hidden (tab switch, lock screen).
  * - Keeps a single audio element alive for the whole app, so navigating
  *   between sections does not restart the song.
- * - Surfaces a clear, retry-friendly error when the file is missing or
- *   the browser blocks playback.
  */
-export function useAudio({ src, volume = 0.5, loop = true }: UseAudioOptions): AudioController {
+export function useAudio({
+  src,
+  volume = 0.5,
+  loop = true,
+  mediaTitle = 'Birthday Surprise 🎀',
+}: UseAudioOptions): AudioController {
   const [status, setStatus] = useState<AudioStatus>('idle')
   const [started, setStarted] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -91,14 +97,34 @@ export function useAudio({ src, volume = 0.5, loop = true }: UseAudioOptions): A
     const audio = ensureAudio()
     setError(null)
 
-    // A previous failure can leave the element in an error state; reloading
-    // lets a retry pick up a file that has just been added.
     if (audio.error) audio.load()
 
     try {
       await audio.play()
       setStatus('playing')
       setStarted(true)
+
+      // Register with OS media session so lock screen controls work
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: mediaTitle,
+          artist: 'For Nikki 🎀',
+        })
+        navigator.mediaSession.setActionHandler('play', () => {
+          void audio.play()
+          setStatus('playing')
+        })
+        navigator.mediaSession.setActionHandler('pause', () => {
+          audio.pause()
+          setStatus('paused')
+        })
+        navigator.mediaSession.setActionHandler('stop', () => {
+          audio.pause()
+          audio.currentTime = 0
+          setStatus('paused')
+        })
+      }
+
       return true
     } catch {
       setStatus('error')
@@ -107,11 +133,14 @@ export function useAudio({ src, volume = 0.5, loop = true }: UseAudioOptions): A
       )
       return false
     }
-  }, [ensureAudio, src])
+  }, [ensureAudio, src, mediaTitle])
 
   const pause = useCallback(() => {
     audioRef.current?.pause()
     setStatus((current) => (current === 'error' ? current : 'paused'))
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.playbackState = 'paused'
+    }
   }, [])
 
   const reset = useCallback(() => {
@@ -148,6 +177,19 @@ export function useAudio({ src, volume = 0.5, loop = true }: UseAudioOptions): A
     if (audioRef.current) audioRef.current.volume = clampedVolume
   }, [])
 
+  // Pause when the tab/app goes to background (lock screen, home screen, tab switch)
+  useEffect(() => {
+    function handleVisibilityChange() {
+      if (document.hidden && audioRef.current && !audioRef.current.paused) {
+        audioRef.current.pause()
+        setStatus('paused')
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange)
+  }, [])
+
+  // Cleanup on unmount
   useEffect(() => {
     return () => {
       audioRef.current?.pause()
