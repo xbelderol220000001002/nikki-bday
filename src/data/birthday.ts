@@ -27,7 +27,7 @@ export const birthday = {
     portrait: '/images/INTRO.png',
     portraitAlt: 'Nikki, the birthday girl',
     portraitBadge: 'the birthday girl',
-    musicSrc: '/music/wave to earth - love. (Clean Inst.).mp3',
+    musicSrc: '/music/wave to earth - love.mp3',
     readyTitle: 'ARE YOU READY, NIKKI?',
     readyMessage: 'Are you ready for your special birthday surprise?',
     yesButton: "YES! I'M READY!",
