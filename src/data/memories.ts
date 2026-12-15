@@ -82,10 +82,6 @@ const memoryDetails = [
     title: 'Coffee Date and HIME',
     story: 'Tong nag-Habitat ta then nag-Japanese restaurant.',
   },
-  {
-    title: "Canibad at Kathleen's Place",
-    story: 'Katong gihimo nimog juice akong gin. Mao pud ning nakasala ko hapit sakyanan hahaha.',
-  },
 ]
 
 export const memories: Memory[] = [
@@ -99,7 +95,7 @@ export const memories: Memory[] = [
     emoji: '🌷',
     accent: 'rose',
   },
-  ...Array.from({ length: 16 }, (_, index) => {
+  ...Array.from({ length: 15 }, (_, index) => {
     const imageNumber = index + 1
     const extension = imageNumber === 14 ? 'JPG' : 'jpg'
     const details = memoryDetails[index]
