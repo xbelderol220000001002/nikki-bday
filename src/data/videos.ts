@@ -20,17 +20,19 @@ function ytId(url: string): string {
 
 const youtubeLinks = [
   'https://www.youtube.com/shorts/g5rpXMoae_s',   // 1
-  'https://www.youtube.com/watch?v=xI6L14tqNbE',  // 2
-  'https://www.youtube.com/shorts/AhK80oABN7Y',   // 3
-  'https://www.youtube.com/watch?v=Hbn2mGfuBrY',  // 4
-  'https://www.youtube.com/watch?v=0U_kQbROajA',  // 5
-  'https://www.youtube.com/shorts/__VcgWjl3As',   // 6
-  'https://www.youtube.com/watch?v=gwVLrQ6lKg4',  // 7
-  'https://www.youtube.com/watch?v=9h6RvivZGGU',  // 8
-  'https://www.youtube.com/shorts/JYnNyudOBsA',   // 9
-  'https://www.youtube.com/shorts/uBJpCYQcX0E',   // 10
-  'https://www.youtube.com/watch?v=wKw3HVZo-DE',  // 11
-  'https://www.youtube.com/shorts/pkrzK--Td9g',   // 12
+  'https://www.youtube.com/watch?v=DJN2VjPZzhU',  // 2
+  'https://www.youtube.com/watch?v=pY-lFXCzXD4',  // 3
+  'https://www.youtube.com/watch?v=xI6L14tqNbE',  // 4
+  'https://www.youtube.com/shorts/AhK80oABN7Y',   // 5
+  'https://www.youtube.com/watch?v=Hbn2mGfuBrY',  // 6
+  'https://www.youtube.com/watch?v=0U_kQbROajA',  // 7
+  'https://www.youtube.com/shorts/__VcgWjl3As',   // 8
+  'https://www.youtube.com/watch?v=gwVLrQ6lKg4',  // 9
+  'https://www.youtube.com/watch?v=9h6RvivZGGU',  // 10
+  'https://www.youtube.com/shorts/JYnNyudOBsA',   // 11
+  'https://www.youtube.com/shorts/uBJpCYQcX0E',   // 12
+  'https://www.youtube.com/watch?v=wKw3HVZo-DE',  // 13
+  'https://www.youtube.com/shorts/pkrzK--Td9g',   // 14
 ]
 
 export const videos: VideoItem[] = youtubeLinks.map((url, index) => {
