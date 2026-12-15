@@ -89,6 +89,16 @@ const memoryDetails = [
 ]
 
 export const memories: Memory[] = [
+  {
+    id: 'memory-21',
+    title: 'OJT Uni Pictorial',
+    caption: 'OJT Uni Pictorial',
+    story: 'Tong nag pictorial ta sa obrero gi pugos ko nimo ani pero ni bigay nalang ko hahaha',
+    date: '',
+    photo: '/images/memories/PICTURES/21.jpg',
+    emoji: '🌷',
+    accent: 'rose',
+  },
   ...Array.from({ length: 16 }, (_, index) => {
     const imageNumber = index + 1
     const extension = imageNumber === 14 ? 'JPG' : 'jpg'
