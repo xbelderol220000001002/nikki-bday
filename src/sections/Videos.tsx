@@ -10,12 +10,19 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
+    // Lock body scroll
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
     closeRef.current?.focus({ preventScroll: true })
     function handleKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
+    return () => {
+      window.removeEventListener('keydown', handleKey)
+      document.body.style.overflow = previousOverflow
+    }
   }, [onClose])
 
   // Shorts: portrait 9:16 — regular: landscape 16:9
