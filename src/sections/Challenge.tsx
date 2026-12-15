@@ -19,6 +19,7 @@ import { playSoundEffect } from '../hooks/useSoundEffects'
 import {
   cakeImagePath,
   challengeSettings,
+  completionImagePath,
   correctHobbyRanking,
   hobbies,
   puzzleImagePath,
@@ -465,7 +466,7 @@ export function Challenge({ onComplete, onBack }: ChallengeProps) {
           className="desktop-fit-card flex max-w-xl flex-col items-center gap-4 rounded-4xl border border-white/80 bg-white/80 p-5 shadow-lift sm:p-8"
         >
           <img
-            src={puzzleImagePath}
+            src={completionImagePath}
             alt="Xaian and Nikki together"
             className="desktop-fit-image max-h-[55vh] w-full rounded-3xl object-contain shadow-soft"
           />
