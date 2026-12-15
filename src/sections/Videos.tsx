@@ -32,7 +32,7 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
     >
       {/* Backdrop */}
       <motion.div
-        className="absolute inset-0 bg-plum/40 backdrop-blur-sm"
+        className="absolute inset-0 bg-plum/60"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -60,7 +60,10 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
         </button>
 
         {/* iframe — portrait for Shorts, landscape for regular */}
-        <div className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift">
+        <div
+          className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift"
+          style={{ transform: 'translateZ(0)', willChange: 'transform' }}
+        >
           {isShort ? (
             /* 9:16 portrait */
             <div className="relative w-full" style={{ paddingBottom: '177.78%' }}>
@@ -70,8 +73,10 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
                 title={video.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
+                loading="eager"
                 width="560"
                 height="315"
+                style={{ transform: 'translateZ(0)' }}
                 className="absolute inset-0 size-full border-0"
               />
             </div>
@@ -84,8 +89,10 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
                 title={video.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
+                loading="eager"
                 width="560"
                 height="315"
+                style={{ transform: 'translateZ(0)' }}
                 className="absolute inset-0 size-full border-0"
               />
             </div>
