@@ -28,7 +28,7 @@ const youtubeLinks = [
   'https://www.youtube.com/watch?v=Hbn2mGfuBrY',  // 7
   'https://www.youtube.com/watch?v=0U_kQbROajA',  // 8
   'https://www.youtube.com/shorts/__VcgWjl3As',   // 9
-  'https://www.youtube.com/watch?v=BGHQ9E4vlGE',  // 10
+  'https://www.youtube.com/watch?v=gwVLrQ6lKg4',  // 10
   'https://www.youtube.com/watch?v=9h6RvivZGGU',  // 11
   'https://www.youtube.com/shorts/JYnNyudOBsA',   // 12
   'https://www.youtube.com/shorts/uBJpCYQcX0E',   // 13
