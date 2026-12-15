@@ -9,21 +9,20 @@ const VIDEOS_PER_PAGE = 8
 /* ─── Video Modal ─────────────────────────────────────────────────── */
 function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null)
-  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
+    closeRef.current?.focus({ preventScroll: true })
+
     // Lock body scroll
-    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
-    closeRef.current?.focus({ preventScroll: true })
     function handleKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', handleKey)
     return () => {
       window.removeEventListener('keydown', handleKey)
-      document.body.style.overflow = previousOverflow
+      document.body.style.overflow = ''
     }
   }, [onClose])
 
@@ -31,48 +30,43 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
   const isShort = video.isShort
   const maxWidth = isShort ? 'max-w-[280px]' : 'max-w-[560px]'
 
+  // Portal to document.body so CSS transforms on parents don't break fixed positioning
   return createPortal(
-    <div className="fixed inset-0 z-[9999]" style={{ height: '100dvh' }}>
+    <motion.div
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4"
+      style={{ height: '100dvh' }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+    >
+      {/* Backdrop */}
       <motion.div
-        className="absolute inset-0 flex items-center justify-center p-4"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
+        className="absolute inset-0 bg-plum/60"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      {/* Modal panel */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={video.title}
+        className={`relative z-10 w-full ${maxWidth}`}
       >
-        {/* Backdrop */}
-        <motion.div
-          className="absolute inset-0 bg-plum/60"
+        {/* Close button */}
+        <button
+          ref={closeRef}
+          type="button"
           onClick={onClose}
-          aria-hidden="true"
-        />
-
-        {/* Panel - no transforms on this container to avoid iOS Safari video issues */}
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={video.title}
-          className={`relative z-10 w-full ${maxWidth}`}
+          aria-label="Close video"
+          className="absolute -right-3 -top-3 z-20 flex size-9 items-center justify-center rounded-full bg-white text-plum shadow-lift transition hover:bg-blush hover:text-rose-deep"
         >
-          {/* Close button */}
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close video"
-            className="absolute -right-3 -top-3 z-20 flex size-9 items-center justify-center rounded-full bg-white text-plum shadow-lift transition hover:bg-blush hover:text-rose-deep"
-          >
-            <X size={16} />
-          </button>
+          <X size={16} />
+        </button>
 
-          {/* iframe container - isolated with its own compositing layer */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift"
-            style={{ isolation: 'isolate' }}
-          >
+        {/* Video container */}
+        <div className="overflow-hidden rounded-[1.6rem] bg-black shadow-lift">
           {isShort ? (
             /* 9:16 portrait */
             <div className="relative w-full" style={{ paddingBottom: '177.78%' }}>
@@ -104,14 +98,13 @@ function VideoModal({ video, onClose }: { video: VideoItem; onClose: () => void 
               />
             </div>
           )}
-        </motion.div>
+        </div>
 
         <p className="mt-3 text-center font-display text-sm text-white/80 drop-shadow">
           {video.title}
         </p>
       </div>
-    </motion.div>
-    </div>,
+    </motion.div>,
     document.body,
   )
 }
