@@ -204,19 +204,13 @@ function App() {
         <BackgroundDecor />
 
         <header className="sticky top-0 z-30 border-b border-white/50 bg-cream/70 backdrop-blur-md">
-          <div
-            className={`mx-auto flex w-full max-w-[min(140rem,94vw)] items-center justify-between gap-3 px-4 transition-[padding] duration-200 motion-reduce:transition-none ${headerCompact ? 'py-1' : 'py-2.5'}`}
-          >
+          <div className="mx-auto flex w-full max-w-[min(140rem,94vw)] items-center justify-between gap-3 px-4 py-2">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="min-w-0 leading-tight">
-                <h1
-                  className={`truncate font-display text-plum ${headerCompact ? 'text-sm sm:text-base' : 'text-base sm:text-lg'}`}
-                >
+                <h1 className="truncate font-display text-sm text-plum sm:text-base">
                   For {birthday.name}
                 </h1>
-                <p
-                  className={`text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-plum-soft ${headerCompact ? 'hidden' : ''}`}
-                >
+                <p className={`text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-plum-soft transition-all duration-200 ${headerCompact ? 'hidden' : 'hidden sm:block'}`}>
                   a birthday surprise
                 </p>
               </div>
@@ -227,15 +221,13 @@ function App() {
                 status={audio.status}
                 started={audio.started}
                 error={audio.error}
-                compact={headerCompact}
+                compact={true}
                 onToggle={toggleMainMusic}
               />
             ) : null}
           </div>
 
-          <div
-            className={`mx-auto w-full max-w-[min(140rem,94vw)] px-4 transition-[padding] duration-200 motion-reduce:transition-none ${headerCompact ? 'pb-1' : 'pb-2'}`}
-          >
+          <div className="mx-auto w-full max-w-[min(140rem,94vw)] px-4 pb-2">
             <ProgressIndicator
               stages={STAGE_LABELS}
               current={stage}

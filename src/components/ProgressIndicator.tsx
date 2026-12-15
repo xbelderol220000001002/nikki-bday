@@ -41,7 +41,7 @@ export function ProgressIndicator({
                 aria-current={isCurrent ? 'step' : undefined}
                 title={locked ? `${stage} — locked` : stage}
                 className={[
-                  'group block h-6 w-full py-2',
+                  'group block h-5 w-full py-1.5',
                   locked ? 'cursor-not-allowed' : 'cursor-pointer',
                 ].join(' ')}
               >
